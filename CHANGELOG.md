@@ -2,6 +2,15 @@
 
 Downloads are on the [Releases](../../releases) page.
 
+## 1.21.1 (2026-04-24)
+
+```text
+- Latch mLinkLost when Send() exhausts retries ("Command failed too many
+  times"), fixing a double-timeout on wired USB connections where WriteFile
+  succeeds but no reply arrives. Phase 2 (Delete) now fast-fails in
+  milliseconds instead of paying a second full retry cycle (~20 s).
+```
+
 ## 1.21.0 (2026-04-24)
 
 ```text
