@@ -2,6 +2,17 @@
 
 Downloads are on the [Releases](../../releases) page.
 
+## 1.22.0 (2026-10-29)
+
+```text
+- New macOS static libraries libDSI-Darwin-arm64.a and libDSI-Darwin-x86_64.a,
+  shipped alongside the existing .dylib files. Define DSI_STATIC and link the
+  archive by its full path (not -lDSI-...). See README.txt for details.
+- Fixed DSI.h version constants, which made DSI_GetAPIVersion() report 1.20.4
+  in the 1.21.x releases.
+- PLATFORMS.txt removed; its contents are now in README.txt.
+```
+
 ## 1.21.3 (2026-06-02)
 
 ```text
