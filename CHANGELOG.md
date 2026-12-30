@@ -2,6 +2,17 @@
 
 Downloads are on the [Releases](../../releases) page.
 
+## 1.23.0 (2026-11-30)
+
+```text
+- New Windows static libraries for x64, x86 and ARM64, in two flavours that must
+  match your application's C runtime setting:
+    libDSI-Windows-<arch>-MT.lib   for /MT  (static runtime; Rust: +crt-static)
+    libDSI-Windows-<arch>-MD.lib   for /MD  (DLL runtime; Visual Studio and Rust default)
+  Define DSI_STATIC and link the .lib. See README.txt for details.
+  The .dll files are unchanged and still do not need the Visual C++ redistributable.
+```
+
 ## 1.22.0 (2026-10-29)
 
 ```text
