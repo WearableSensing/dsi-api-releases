@@ -2,6 +2,20 @@
 
 Downloads are on the [Releases](../../releases) page.
 
+## 1.21.2 (2026-05-28)
+
+```text
+- Fix wired USB connection on Apple Silicon Macs (arm64).
+  macOS silently ignores the standard POSIX B921600 constant passed via
+  tcsetattr() for USB-to-UART serial ports (e.g. CP210x). Baud rates above
+  230400 require the macOS-specific IOSSIOSPEED ioctl (IOKit/serial/ioss.h)
+  to be correctly programmed into the hardware. Without this fix the CP210x
+  chip inside the headset received no valid baud rate configuration and the
+  initial handshake failed on every wired connection attempt on Apple Silicon.
+  Change is guarded with #ifdef __APPLE__ — Windows and Linux are unaffected.
+  File changed: devel/src/SerialConnectionOriginal.cpp
+```
+
 ## 1.21.1 (2026-04-24)
 
 ```text
