@@ -2,61 +2,6 @@
 
 Downloads are on the [Releases](../../releases) page.
 
-## 1.23.0 (2026-11-30)
-
-```text
-- New Windows static libraries for x64, x86 and ARM64, in two flavours that must
-  match your application's C runtime setting:
-    libDSI-Windows-<arch>-MT.lib   for /MT  (static runtime; Rust: +crt-static)
-    libDSI-Windows-<arch>-MD.lib   for /MD  (DLL runtime; Visual Studio and Rust default)
-  Define DSI_STATIC and link the .lib. See README.txt for details.
-  The .dll files are unchanged and still do not need the Visual C++ redistributable.
-```
-
-## 1.22.0 (2026-10-29)
-
-```text
-- New macOS static libraries libDSI-Darwin-arm64.a and libDSI-Darwin-x86_64.a,
-  shipped alongside the existing .dylib files. Define DSI_STATIC and link the
-  archive by its full path (not -lDSI-...). See README.txt for details.
-- Fixed DSI.h version constants, which made DSI_GetAPIVersion() report 1.20.4
-  in the 1.21.x releases.
-- PLATFORMS.txt removed; its contents are now in README.txt.
-```
-
-## 1.21.3 (2026-06-02)
-
-```text
-- Linux ARM64 shared library is now built in a Debian Bullseye container
-  (GLIBC 2.31) instead of on the ubuntu-latest runner (GLIBC 2.38+). The
-  resulting libDSI-Linux-arm64.so now runs on any Linux ARM64 system with
-  GLIBC >= 2.31 (e.g. Raspberry Pi OS / Debian Bookworm), fixing the
-  "version `GLIBC_2.38' not found" runtime error on older distributions.
-```
-
-## 1.21.2 (2026-05-28)
-
-```text
-- Fix wired USB connection on Apple Silicon Macs (arm64).
-  macOS silently ignores the standard POSIX B921600 constant passed via
-  tcsetattr() for USB-to-UART serial ports (e.g. CP210x). Baud rates above
-  230400 require the macOS-specific IOSSIOSPEED ioctl (IOKit/serial/ioss.h)
-  to be correctly programmed into the hardware. Without this fix the CP210x
-  chip inside the headset received no valid baud rate configuration and the
-  initial handshake failed on every wired connection attempt on Apple Silicon.
-  Change is guarded with #ifdef __APPLE__ — Windows and Linux are unaffected.
-  File changed: devel/src/SerialConnectionOriginal.cpp
-```
-
-## 1.21.1 (2026-04-24)
-
-```text
-- Latch mLinkLost when Send() exhausts retries ("Command failed too many
-  times"), fixing a double-timeout on wired USB connections where WriteFile
-  succeeds but no reply arrives. Phase 2 (Delete) now fast-fails in
-  milliseconds instead of paying a second full retry cycle (~20 s).
-```
-
 ## 1.21.0 (2026-04-24)
 
 ```text
