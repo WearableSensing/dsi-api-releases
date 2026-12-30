@@ -2,6 +2,16 @@
 
 Downloads are on the [Releases](../../releases) page.
 
+## 1.21.3 (2026-06-02)
+
+```text
+- Linux ARM64 shared library is now built in a Debian Bullseye container
+  (GLIBC 2.31) instead of on the ubuntu-latest runner (GLIBC 2.38+). The
+  resulting libDSI-Linux-arm64.so now runs on any Linux ARM64 system with
+  GLIBC >= 2.31 (e.g. Raspberry Pi OS / Debian Bookworm), fixing the
+  "version `GLIBC_2.38' not found" runtime error on older distributions.
+```
+
 ## 1.21.2 (2026-05-28)
 
 ```text
